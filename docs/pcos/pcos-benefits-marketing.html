@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="PCOS: Symptom & Period Tracker: built for irregular cycles, free forever to write new logs, private by design.">
+<title>PCOS: Symptom & Period Tracker · Benefits</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap');
+
+  :root {
+    --plum: #5B2A45;
+    --plum-deep: #3E1C30;
+    --blush: #FBF3EF;
+    --blush-deep: #F3E4DD;
+    --sage: #7C9473;
+    --sage-deep: #5F7358;
+    --gold: #C08A4E;
+    --ink: #2B1F26;
+    --ink-soft: #6B5A64;
+    --line: #E8D9D1;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--blush-deep);
+    padding: 40px 20px;
+    font-size: 1rem;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: var(--blush);
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px -20px rgba(62, 28, 48, 0.25);
+  }
+
+  .header {
+    background: var(--plum);
+    color: var(--blush);
+    padding: 72px 48px 60px;
+    text-align: center;
+  }
+
+  .header .logo {
+    width: 72px;
+    height: 72px;
+    border-radius: 18px;
+    margin: 0 auto 16px;
+    display: block;
+    object-fit: cover;
+    box-shadow: 0 2px 8px rgba(43, 31, 38, 0.18);
+  }
+
+  .app-name {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: 0.01em;
+    color: var(--blush);
+    opacity: 0.95;
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(1.9rem, 4.5vw, 2.7rem);
+    line-height: 1.25;
+    max-width: 16em;
+    margin: 0 auto 16px;
+  }
+
+  .tagline {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: var(--blush);
+    opacity: 0.9;
+    max-width: 34em;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .content { padding: 56px 48px; }
+
+  .section { margin-bottom: 56px; }
+  .section:last-of-type { margin-bottom: 0; }
+
+  h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(1.4rem, 2.8vw, 1.8rem);
+    color: var(--plum-deep);
+    margin-bottom: 24px;
+  }
+
+  h3 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--plum-deep);
+    margin-bottom: 8px;
+  }
+
+  p {
+    color: var(--ink-soft);
+    max-width: 62ch;
+    font-size: 0.95rem;
+  }
+
+  /* Pillars */
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+  }
+
+  .pillar {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 2px 8px rgba(43, 31, 38, 0.06);
+  }
+
+  .pillar-title {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--plum-deep);
+    margin-bottom: 6px;
+  }
+
+  .pillar-desc {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+
+  /* Benefit cards */
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+  }
+
+  .benefit-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 26px;
+    box-shadow: 0 2px 8px rgba(43, 31, 38, 0.06);
+  }
+
+  .benefit-glyph {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin-bottom: 14px;
+    color: var(--blush);
+  }
+  .benefit-glyph.plum { background: var(--plum); }
+  .benefit-glyph.sage { background: var(--sage); }
+  .benefit-glyph.gold { background: var(--gold); }
+
+  .benefit-card h3 { margin-bottom: 8px; }
+  .benefit-card p { font-size: 0.9rem; }
+
+  /* Feature list */
+  .feature-block { margin-bottom: 30px; }
+  .feature-block:last-child { margin-bottom: 0; }
+
+  .feature-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px 24px;
+    margin-top: 12px;
+  }
+
+  .feature-list li {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    padding-left: 20px;
+    position: relative;
+  }
+
+  .feature-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--sage);
+  }
+
+  .feature-list strong { color: var(--ink); font-weight: 600; }
+
+  /* Freemium note */
+  .freemium-note {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 2px 8px rgba(43, 31, 38, 0.06);
+  }
+
+  .freemium-note h3 { margin-bottom: 12px; }
+
+  .badge-row { display: flex; gap: 10px; margin: 14px 0; flex-wrap: wrap; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--sage);
+    color: var(--blush);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 100px;
+  }
+
+  .badge.no-ads { background: var(--blush-deep); color: var(--sage-deep); }
+
+  .freemium-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+    font-size: 0.88rem;
+  }
+  .freemium-table th, .freemium-table td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .freemium-table th {
+    color: var(--plum-deep);
+    font-weight: 600;
+  }
+  .freemium-table td { color: var(--ink-soft); }
+  .freemium-table td strong { color: var(--sage-deep); }
+
+  /* Pull quote */
+  .pull-quote {
+    background: var(--plum);
+    color: var(--blush);
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+    line-height: 1.5;
+  }
+
+  .pull-quote-attribution {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 0.85rem;
+    color: var(--blush);
+    opacity: 0.75;
+    margin-top: 16px;
+  }
+
+  /* Perfect for */
+  .audience-list {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+  }
+  .audience-list li {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+  .audience-list strong { color: var(--ink); }
+
+  /* Steps */
+  .steps {
+    list-style: none;
+    counter-reset: step;
+    display: grid;
+    gap: 14px;
+  }
+  .steps li {
+    counter-increment: step;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px 18px 16px 52px;
+    position: relative;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 16px;
+    top: 16px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--plum);
+    color: var(--blush);
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .steps strong { color: var(--ink); }
+
+  /* CTA */
+  .cta-section {
+    background: var(--blush-deep);
+    border-radius: 24px;
+    padding: 48px;
+    text-align: center;
+  }
+  .cta-section h2 { margin-bottom: 10px; }
+  .cta-sub { color: var(--ink-soft); margin-bottom: 24px; }
+  .cta-button {
+    display: inline-block;
+    background: var(--plum);
+    color: var(--blush);
+    font-weight: 600;
+    font-size: 0.92rem;
+    padding: 14px 26px;
+    border-radius: 14px;
+    margin: 6px;
+    text-decoration: none;
+  }
+  a.cta-button:hover,
+  a.cta-button:focus {
+    background: var(--plum-deep);
+  }
+  .cta-hint { font-size: 0.8rem; color: var(--ink-soft); margin-top: 16px; }
+
+  .footer {
+    padding: 40px 48px;
+    text-align: center;
+    background: var(--plum-deep);
+    color: var(--blush);
+  }
+  .footer-brand {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+  }
+  .footer p { color: var(--blush); opacity: 0.75; font-size: 0.82rem; margin-bottom: 6px; max-width: none; }
+  .footer a { color: var(--blush); }
+
+  @media (max-width: 640px) {
+    .feature-list { grid-template-columns: 1fr; }
+    .header, .content, .footer { padding-left: 24px; padding-right: 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <img
+      class="logo"
+      src="app-icon-legal.png"
+      width="72"
+      height="72"
+      alt="PCOS: Symptom &amp; Period Tracker app icon"
+    />
+    <div class="app-name">PCOS: Symptom &amp; Period Tracker</div>
+    <h1>Finally, a tracker that gets irregular cycles.</h1>
+    <p class="tagline">Built specifically for PCOS: symptom tracking, cycle forecasts on Premium, and doctor-ready reports. Logging stays free forever. Predictions, History beyond 7 days, and reports need a plan.</p>
+  </div>
+
+  <div class="content">
+
+    <div class="section">
+      <h2>What you get at a glance</h2>
+      <div class="pillars">
+        <div class="pillar">
+          <span class="pillar-title">Built for PCOS</span>
+          <span class="pillar-desc">Not a period tracker with a PCOS label bolted on. Every part of this app assumes your cycle is irregular from day one.</span>
+        </div>
+        <div class="pillar">
+          <span class="pillar-title">Forecasts without 28-day math</span>
+          <span class="pillar-desc">Premium cycle estimates use the periods and flow you log on-device. No forced 28-day calendar.</span>
+        </div>
+        <div class="pillar">
+          <span class="pillar-title">Free to log. Actually free.</span>
+          <span class="pillar-desc">Writing new symptom and cycle logs never gets locked behind a paywall. Not on day 1, not ever.</span>
+        </div>
+        <div class="pillar">
+          <span class="pillar-title">Private by design</span>
+          <span class="pillar-desc">Your data is stored securely on your device. No ad networks, no selling your health data, no account required to start.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Core benefits</h2>
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <div class="benefit-glyph plum">◐</div>
+          <h3>Track what actually matters</h3>
+          <p>Log irregular cycles, hirsutism, acne, mood, energy, and weight (only if you want to): the symptoms generic trackers don't think to ask about.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-glyph plum">⟳</div>
+          <h3>Cycle forecasts on Premium</h3>
+          <p>Simple on-device estimates from your logged cycle marks, without assuming a neat 28-day month. Built with irregular cycles in mind.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-glyph sage">✓</div>
+          <h3>No paywall on logging</h3>
+          <p>Writing new symptom and cycle logs stays free, permanently. History shows your last 7 days free forever. Predictions, longer History, weekly and monthly AI summaries, insights, and reports need a plan.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-glyph sage">🔒</div>
+          <h3>Your data stays yours</h3>
+          <p>No ads, no ad SDKs, no selling health data to advertisers. Stored securely on your device by default.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-glyph gold">↗</div>
+          <h3>Doctor-ready, when you need it</h3>
+          <p>Export a clean summary of your symptoms and cycle history. No more trying to remember three months in a five-minute visit.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Key features</h2>
+
+      <div class="feature-block">
+        <h3>Onboarding &amp; first log</h3>
+        <ul class="feature-list">
+          <li><strong>Value-first flow:</strong> see what the app does before any account or weight question.</li>
+          <li><strong>No mandatory weight or BMI gate</strong>, ever, before first use.</li>
+          <li><strong>Start tracking in under a minute</strong>, no account required.</li>
+          <li><strong>First symptom log</strong> happens in the same session you open the app.</li>
+          <li><strong>Optional plan screen after First Log.</strong> You can skip it and keep logging free.</li>
+        </ul>
+      </div>
+
+      <div class="feature-block">
+        <h3>Symptom &amp; cycle logging</h3>
+        <ul class="feature-list">
+          <li><strong>Daily symptom chips</strong> for irregular cycles, acne, mood, fatigue, hirsutism, and more.</li>
+          <li><strong>Optional weight tracking:</strong> never required, never a gate.</li>
+          <li><strong>Works fully offline</strong>, stored securely on your device.</li>
+          <li><strong>Free forever to write new logs</strong>, no matter how long you've used the app.</li>
+        </ul>
+      </div>
+
+      <div class="feature-block">
+        <h3>Insights &amp; export</h3>
+        <ul class="feature-list">
+          <li><strong>Weekly AI summary</strong> grounded in your own logs (premium; once per week, saved on your device).</li>
+          <li><strong>Monthly AI summary</strong> for visit prep from roughly the last 30 days (premium; once per month).</li>
+          <li><strong>Local pattern insights</strong> that surface calm notes from symptoms and energy you already log.</li>
+          <li><strong>Doctor-ready PDF/CSV export</strong> for appointments.</li>
+          <li><strong>Cycle forecasts</strong> are Premium from first use: simple on-device estimates from your logs.</li>
+          <li><strong>Longer History, AI summaries, insights, and any export</strong> need a plan. History UI shows the last 7 days free forever.</li>
+          <li><strong>Built on the same log</strong> you're already keeping. No extra data entry.</li>
+        </ul>
+      </div>
+
+      <div class="feature-block">
+        <h3>Privacy &amp; trust</h3>
+        <ul class="feature-list">
+          <li><strong>Local-first storage:</strong> your data lives on your device, encrypted.</li>
+          <li><strong>No ad networks</strong>, and no third-party analytics that share your data by default.</li>
+          <li><strong>No account needed</strong> to start tracking, to use the free tier, or to subscribe.</li>
+          <li><strong>Optional sync</strong> (Sign in with Apple on iOS, Google on Android) only when you choose another device. Sync does not carry Premium.</li>
+        </ul>
+      </div>
+
+      <div class="feature-block">
+        <h3>Feedback &amp; community</h3>
+        <ul class="feature-list">
+          <li><strong>Send feedback</strong> directly from Settings, any time.</li>
+          <li><strong>Rate the app</strong> from Settings whenever you like (native store review).</li>
+          <li><strong>Tell a friend</strong> with one tap from Settings.</li>
+          <li><strong>Community support</strong> coming as the app grows.</li>
+        </ul>
+      </div>
+
+      <div class="freemium-note">
+        <h3>Free vs. Premium (honest summary)</h3>
+        <p style="margin-bottom: 14px;">Day-one freemium. No 30-day all-access trial. Writing new logs stays free forever. History shows your last 7 days free. Predictions, longer History, weekly and monthly AI summaries, insights, and any export need a subscription. US target plans: monthly <strong>$6.99</strong> or yearly <strong>$39.99</strong>. The paywall shows the live store price.</p>
+        <div class="badge-row">
+          <span class="badge">✓ Free forever: write new symptom &amp; cycle logs</span>
+          <span class="badge no-ads">No ads, ever</span>
+        </div>
+        <p style="margin-bottom: 14px;">If you do choose to subscribe, it's through your Apple ID or Google account. No separate sign-up, no new password to remember.</p>
+        <table class="freemium-table">
+          <tr><th>Feature</th><th>Free forever</th><th>Subscription</th></tr>
+          <tr><td>Write new symptom &amp; cycle logs</td><td><strong>Yes</strong></td><td>-</td></tr>
+          <tr><td>Meds &amp; labs; appointment prep; energy/meal; opt-in measurements</td><td><strong>Yes</strong></td><td>-</td></tr>
+          <tr><td>Log History UI</td><td>Last 7 days (data kept on device)</td><td>Longer ranges up to 1 year</td></tr>
+          <tr><td>All predictions</td><td>-</td><td>Required</td></tr>
+          <tr><td>AI pattern insights (local rules)</td><td>-</td><td>Required</td></tr>
+          <tr><td>Weekly AI summary</td><td>-</td><td>Required</td></tr>
+          <tr><td>Monthly AI summary</td><td>-</td><td>Required</td></tr>
+          <tr><td>Any export / report pack</td><td>-</td><td>Required</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="pull-quote">
+        "We built this because too many PCOS apps ask you to prove you'll pay before they'll help you understand your own body. That's backwards."
+        <span class="pull-quote-attribution">PCOS: Symptom &amp; Period Tracker</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Perfect for</h2>
+      <ul class="audience-list">
+        <li><strong>Anyone diagnosed with, or suspecting, PCOS</strong> who wants to actually understand their symptoms day to day.</li>
+        <li><strong>Anyone whose cycle doesn't fit a standard tracker</strong> and is tired of predictions that are always wrong.</li>
+        <li><strong>Anyone preparing for a doctor's visit</strong> who wants structured data instead of trying to remember three months of symptoms.</li>
+        <li><strong>Anyone who's been burned by a hard paywall</strong> on another PCOS or period app.</li>
+        <li><strong>Anyone who cares where their health data goes</strong> and wants a private-by-default option.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>Getting started</h2>
+      <ol class="steps">
+        <li><strong>Download the app</strong> from the App Store or Google Play.</li>
+        <li><strong>Skip the account.</strong> Open the app and go straight to onboarding. No sign-up required.</li>
+        <li><strong>Log your first symptom</strong> in under a minute.</li>
+        <li><strong>Keep tracking daily</strong>. Your free History always shows the last 7 days; subscribe when you want forecasts, AI summaries, or longer history.</li>
+        <li><strong>Export or explore insights</strong> when you're ready. Weekly and monthly AI summaries and reports need a plan.</li>
+        <li><strong>Stay on the free tier</strong> forever for logging, or subscribe for predictions, longer History, AI summaries, insights, and reports.</li>
+      </ol>
+    </div>
+
+    <div class="cta-section">
+      <h2>Start tracking your way, free</h2>
+      <p class="cta-sub">No account to start. Logging stays free. Same app for iPhone and Android.</p>
+      <a class="cta-button" href="https://apps.apple.com/app/id6809497629">App Store</a>
+      <a class="cta-button" href="https://play.google.com/store/apps/details?id=com.contact.calmingaura.pcosapp">Google Play</a>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <p class="footer-brand">PCOS: Symptom &amp; Period Tracker</p>
+    <p>Free to keep logging, honest pricing for predictions and reports, and your data kept private. That's it.</p>
+    <p>Contact: <a href="mailto:support@calmingaura.net">support@calmingaura.net</a></p>
+    <p>© 2026 Calming Aura Studios LLC. All rights reserved.</p>
+  </div>
+
+</div>
+</body>
+</html>
