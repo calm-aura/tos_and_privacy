@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retirement Planner: Decuma · Features and benefits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:opsz,wght@9..144,560;9..144,640&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #E8EEF4;
+    --paper: #F5F8FB;
+    --surface: #FFFFFF;
+    --ink: #0F1C2E;
+    --ink-soft: #5A6B7D;
+    --line: #D5DEE8;
+    --teal: #1B6B5A;
+    --teal-deep: #134D41;
+    --teal-soft: #D8F0E8;
+    --gold: #B8953F;
+    --gold-soft: #F3E8C8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "DM Sans", sans-serif;
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--bg);
+    padding: 32px 16px 64px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  header {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 32px 28px 28px;
+    margin-bottom: 20px;
+  }
+  .kicker {
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-family: Fraunces, serif;
+    font-weight: 560;
+    font-size: 32px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  .lede { color: var(--ink-soft); max-width: 46em; }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .grid { display: grid; gap: 16px; }
+  section {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 24px 20px 16px;
+  }
+  h2 {
+    font-family: Fraunces, serif;
+    font-size: 22px;
+    font-weight: 560;
+    margin: 0 4px 14px;
+  }
+  .scroll { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 640px;
+  }
+  th {
+    text-align: left;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  td {
+    vertical-align: top;
+    padding: 12px;
+    border-top: 1px solid var(--line);
+  }
+  td:first-child { font-weight: 600; width: 28%; }
+  td:nth-child(2) { width: 18%; }
+  .pill {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    border-radius: 999px;
+    padding: 2px 8px;
+    white-space: nowrap;
+  }
+  .free { background: var(--teal-soft); color: var(--teal-deep); }
+  .enter { background: var(--paper); color: var(--ink); border: 1px solid var(--line); }
+  .pro { background: var(--gold-soft); color: #6E5420; }
+  .buy { background: var(--ink); color: var(--paper); }
+  .both { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+  footer {
+    margin-top: 16px;
+    color: var(--ink-soft);
+    font-size: 15px;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="kicker">Calming Aura Studios</p>
+      <h1>Features and what people want from them</h1>
+      <p class="lede">Each row is one launch feature. The last column is the reason a person wants it. Pro rows are what they pay for.</p>
+      <div class="legend">
+        <span class="pill free">Free</span>
+        <span class="pill enter">Enter free</span>
+        <span class="pill pro">Pro</span>
+        <span class="pill buy">Purchase</span>
+        <span class="pill both">Free and Pro</span>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section>
+        <h2>A real plan before they pay</h2>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr><th>Feature</th><th>Tier</th><th>What they want</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Three accounts, entered by hand</td>
+                <td><span class="pill free">Free</span></td>
+                <td>See taxable, traditional, and Roth or HSA money without linking a bank.</td>
+              </tr>
+              <tr>
+                <td>Fixed spending runway</td>
+                <td><span class="pill free">Free</span></td>
+                <td>See how many years a set spending amount lasts as it grows with inflation.</td>
+              </tr>
+              <tr>
+                <td>4% runway</td>
+                <td><span class="pill free">Free</span></td>
+                <td>See how many years a classic 4% withdrawal lasts. Spending changes stay on the fixed path.</td>
+              </tr>
+              <tr>
+                <td>One combined balance chart</td>
+                <td><span class="pill free">Free</span></td>
+                <td>Watch the balance over the years. A counted year shows spending. Year 0 is the start.</td>
+              </tr>
+              <tr>
+                <td>Sliders for age, spending, return, and inflation</td>
+                <td><span class="pill free">Free</span></td>
+                <td>Change the plan and see the runway update.</td>
+              </tr>
+              <tr>
+                <td>Up to 5 spending changes by age</td>
+                <td><span class="pill pro">Pro</span></td>
+                <td>Add health insurance until 65, Medicare from 65, or a later cut, and see the fixed path change. A free tap opens the paywall.</td>
+              </tr>
+              <tr>
+                <td>Up to 5 mortgages</td>
+                <td><span class="pill pro">Pro</span></td>
+                <td>Enter each leftover balance, rate, and years left. The plan adds each level yearly payment on every spending rule. Loans with the same rate and the same years left can be combined. Property tax and insurance stay a spending change. A free tap opens the paywall.</td>
+              </tr>
+              <tr>
+                <td>Social Security as cash</td>
+                <td><span class="pill free">Free</span></td>
+                <td>Count your check, and a spouse’s check that can start at a different age, so withdrawals drop when the checks are in pay. Each check grows with plan inflation.</td>
+              </tr>
+              <tr>
+                <td>Spouse’s wage until they retire</td>
+                <td><span class="pill free">Free</span></td>
+                <td>On a joint plan, count a yearly wage from your current age until their retirement birthday, then $0. The dollars stay the same. It does not use the pension row, and it does not set their Social Security claim age.</td>
+              </tr>
+              <tr>
+                <td>Pension, annuity, or wages</td>
+                <td><span class="pill pro">Pro</span></td>
+                <td>Up to 2 rows. A free tap on Add opens the paywall and does not create a row. Each complete row reduces withdrawals and counts in the ordinary bracket.</td>
+              </tr>
+              <tr>
+                <td>Working draft</td>
+                <td><span class="pill free">Free</span></td>
+                <td>Keep the latest plan on the phone without naming it.</td>
+              </tr>
+              <tr>
+                <td>One-year RMD estimate</td>
+                <td><span class="pill free">Free</span></td>
+                <td>See this year’s required minimum from age and the tax-deferred balance.</td>
+              </tr>
+              <tr>
+                <td>Free result before the paywall</td>
+                <td><span class="pill free">Free</span></td>
+                <td>Get a real runway during onboarding, then choose Pro or continue free.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2>Set up now, used when they pay</h2>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr><th>Feature</th><th>Tier</th><th>What they want</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Filing status</td>
+                <td><span class="pill enter">Enter free</span></td>
+                <td>Set Single or married filing jointly so a Pro tax year uses the matching brackets. A joint plan stays married for the whole horizon.</td>
+              </tr>
+              <tr>
+                <td>A return for each account</td>
+                <td><span class="pill enter">Enter free</span></td>
+                <td>Let each account grow at its own rate when Pro draws them apart. Blank uses the plan return.</td>
+              </tr>
+              <tr>
+                <td>Brokerage gain rate, long-term / short-term split, and distribution share</td>
+                <td><span class="pill enter">Enter free</span></td>
+                <td>Estimate gains on the taxable account, including a payout taxed even when nothing is sold. This is a tax estimate, separate from the plan return.</td>
+              </tr>
+              <tr>
+                <td>Flat state rate and three switches</td>
+                <td><span class="pill enter">Enter free</span></td>
+                <td>Apply one state rate, and turn it off for Social Security, retirement withdrawals, or a Roth conversion.</td>
+              </tr>
+              <tr>
+                <td>10% penalty switch</td>
+                <td><span class="pill enter">Enter free</span></td>
+                <td>Keep the early-withdrawal penalty on, or turn it off only for a workplace plan left at 55 or later.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2>What they pay Pro for</h2>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr><th>Feature</th><th>Tier</th><th>What they want</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1, 2, 3, 5, 6, 7, and 8% of the starting nest egg</td>
+                <td><span class="pill pro">Pro</span></td>
+                <td>Try a withdrawal rate other than 4% and see how many years that path covers. Spending changes stay on the fixed path.</td>
+              </tr>
+              <tr>
+                <td>Five withdrawal orders</td>
+                <td><span class="pill pro">Pro</span></td>
+                <td>Choose taxable first, tax-deferred first, or a same-year blend (30/70, half and half, or 70/30). Roth stays last. Social Security and other cash still reduce the withdrawal first. The default order can be chosen while free. The other four are Pro.</td>
+              </tr>
+              <tr>
+                <td>Each account on the chart</td>
+                <td><span class="pill pro">Pro</span></td>
+                <td>See taxable, tax-deferred, and Roth balances over the years, each growing at its own return. A combined line is still available.</td>
+              </tr>
+              <tr>
+                <td>Estimated tax for the year</td>
+                <td><span class="pill pro">Pro</span></td>
+                <td>See a rough tax total: ordinary tax, long-term gain tax, the 3.8% NIIT, state tax, and the 10% penalty. It does not change the balances.</td>
+              </tr>
+              <tr>
+                <td>Estimated tax over these years</td>
+                <td><span class="pill pro">Pro</span></td>
+                <td>Add those yearly totals across the plan. Stress does not show this sum.</td>
+              </tr>
+              <tr>
+                <td>Ordinary bracket reached</td>
+                <td><span class="pill pro">Pro</span></td>
+                <td>See which federal bracket the year lands in, after the standard deduction.</td>
+              </tr>
+              <tr>
+                <td>Target ordinary bracket</td>
+                <td><span class="pill pro">Pro</span></td>
+                <td>Flag a year that crosses the bracket you hoped to stay inside. The withdrawal order does not search for that bracket.</td>
+              </tr>
+              <tr>
+                <td>65+ deduction and the temporary senior deduction</td>
+                <td><span class="pill pro">Pro</span></td>
+                <td>See the extra standard deduction, and the senior deduction through tax year 2028, reduce the rough tax.</td>
+              </tr>
+              <tr>
+                <td>Brokerage gains in the tax year</td>
+                <td><span class="pill pro">Pro</span></td>
+                <td>See long-term and short-term gain tax from the brokerage, with no lot tracking. Traditional withdrawals stay ordinary income.</td>
+              </tr>
+              <tr>
+                <td>3.8% net investment income tax</td>
+                <td><span class="pill pro">Pro</span></td>
+                <td>See the extra tax when brokerage gains and income are high enough.</td>
+              </tr>
+              <tr>
+                <td>Provisional income and Social Security in the tax year</td>
+                <td><span class="pill pro">Pro</span></td>
+                <td>See how much of the checks count as taxable income that year.</td>
+              </tr>
+              <tr>
+                <td>Pension, annuity, or wages in the tax year</td>
+                <td><span class="pill pro">Pro</span></td>
+                <td>See each of up to 2 pensions in the ordinary bracket. The same rows reduce withdrawals.</td>
+              </tr>
+              <tr>
+                <td>State tax on the year</td>
+                <td><span class="pill pro">Pro</span></td>
+                <td>See the flat state amount, using the switches already saved.</td>
+              </tr>
+              <tr>
+                <td>IRMAA tier</td>
+                <td><span class="pill pro">Pro</span></td>
+                <td>See whether income is near a Medicare surcharge cliff. The flag does not add a Part B or drug-plan bill. Put those premiums in spending.</td>
+              </tr>
+              <tr>
+                <td>RMDs inside the plan</td>
+                <td><span class="pill pro">Pro</span></td>
+                <td>See the required minimum taken each year it applies, and how it feeds spending and the tax year.</td>
+              </tr>
+              <tr>
+                <td>Roth conversion</td>
+                <td><span class="pill pro">Pro</span></td>
+                <td>Convert a fixed amount each year, or fill up to the target bracket, and see the tax. The required minimum is taken first and cannot be converted. Tax can come from the brokerage or be withheld.</td>
+              </tr>
+              <tr>
+                <td>10% penalty on early traditional withdrawals</td>
+                <td><span class="pill pro">Pro</span></td>
+                <td>See the extra federal tax in years the owner is 59 or younger, when the switch is on.</td>
+              </tr>
+              <tr>
+                <td>Guyton-Klinger, VPW, and floor-and-ceiling</td>
+                <td><span class="pill pro">Pro</span></td>
+                <td>Let spending rise or fall with the portfolio instead of staying on a flat withdrawal.</td>
+              </tr>
+              <tr>
+                <td>Monte Carlo</td>
+                <td><span class="pill pro">Pro</span></td>
+                <td>See the share of 1,000 paths that still cover spending at 10, 15, 20, 25, 30, 35, 40, 45, and 50 years.</td>
+              </tr>
+              <tr>
+                <td>Crash packs</td>
+                <td><span class="pill pro">Pro</span></td>
+                <td>See a sharp first-year drop, two bad opening years, or a five-year slump, then random years after that.</td>
+              </tr>
+              <tr>
+                <td>Savings spent first on Stress</td>
+                <td><span class="pill pro">Pro</span></td>
+                <td>Hold a cash balance, with its own return, that a stress test spends before the three accounts. The Plan chart leaves it alone.</td>
+              </tr>
+              <tr>
+                <td>Up to 5 named plans</td>
+                <td><span class="pill pro">Pro</span></td>
+                <td>Freeze the working draft, including savings and the crash pack, and open it again later. The same name replaces that copy.</td>
+              </tr>
+              <tr>
+                <td>Compare</td>
+                <td><span class="pill pro">Pro</span></td>
+                <td>Put two or three saved plans next to each other without changing the working draft.</td>
+              </tr>
+              <tr>
+                <td>PDF and CSV of the plan</td>
+                <td><span class="pill pro">Pro</span></td>
+                <td>Take the assumptions, the years, the three balances, and the tax lines off the phone.</td>
+              </tr>
+              <tr>
+                <td>Compare PDF</td>
+                <td><span class="pill pro">Pro</span></td>
+                <td>Share the side-by-side plans, including each combined-balance line.</td>
+              </tr>
+              <tr>
+                <td>Decuma AI plan audit</td>
+                <td><span class="pill pro">Pro</span></td>
+                <td>Read a plain-English audit of this plan. The on-device engine still does the math. 100 answers in 30 days.</td>
+              </tr>
+              <tr>
+                <td>Decuma AI tax explanation</td>
+                <td><span class="pill pro">Pro</span></td>
+                <td>Ask why a year, or the tax year at a given age, looks the way it does.</td>
+              </tr>
+              <tr>
+                <td>Decuma AI what-if</td>
+                <td><span class="pill pro">Pro</span></td>
+                <td>Type a change in words, see the engine result, and apply it to the working draft. A market-drop question points to the Stress tab.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2>How they pay, and what stays free of the purchase</h2>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr><th>Feature</th><th>Tier</th><th>What they want</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Pro Annual, 7-day trial</td>
+                <td><span class="pill buy">Purchase</span></td>
+                <td>Try every Pro row above before the year is billed.</td>
+              </tr>
+              <tr>
+                <td>Pro Lifetime</td>
+                <td><span class="pill buy">Purchase</span></td>
+                <td>Unlock the same Pro rows once, with no renewal.</td>
+              </tr>
+              <tr>
+                <td>Restore purchases</td>
+                <td><span class="pill both">Free and Pro</span></td>
+                <td>Get a store purchase back on another phone. An app account is not required.</td>
+              </tr>
+              <tr>
+                <td>Optional account and sync</td>
+                <td><span class="pill both">Free and Pro</span></td>
+                <td>Back up the draft when they want to. Signing in does not unlock Pro.</td>
+              </tr>
+              <tr>
+                <td>Delete local data</td>
+                <td><span class="pill both">Free and Pro</span></td>
+                <td>Wipe the plan, named copies, and saved AI answers on this phone.</td>
+              </tr>
+              <tr>
+                <td>Delete account</td>
+                <td><span class="pill both">Free and Pro</span></td>
+                <td>Remove the cloud account and synced data. The store purchase stays in Apple or Google.</td>
+              </tr>
+              <tr>
+                <td>No ads</td>
+                <td><span class="pill both">Free and Pro</span></td>
+                <td>Use the planner without ad interruptions.</td>
+              </tr>
+              <tr>
+                <td>One disclosed partner tip</td>
+                <td><span class="pill both">Free and Pro</span></td>
+                <td>See one relevant account or advisor link, labeled as a partner, only when the plan matches.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer>Shareable guide for Retirement Planner: Decuma. <a href="decuma-benefits-marketing.html">Benefits overview</a>.</footer>
+  </div>
+</body>
+</html>
