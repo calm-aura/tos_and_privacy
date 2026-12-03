@@ -43,6 +43,21 @@
     text-transform: uppercase;
     color: var(--teal);
     font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .logo {
+    display: block;
+    width: 72px;
+    height: 72px;
+    border-radius: 16px;
+    margin-bottom: 16px;
+  }
+  .app-name {
+    font-family: Fraunces, serif;
+    font-weight: 640;
+    font-size: 26px;
+    line-height: 1.2;
+    color: var(--ink);
     margin-bottom: 8px;
   }
   h1 {
@@ -53,6 +68,7 @@
     margin-bottom: 12px;
   }
   .lede { color: var(--ink-soft); max-width: 46em; }
+  a { color: var(--teal-deep); }
   .legend {
     display: flex;
     flex-wrap: wrap;
@@ -118,6 +134,14 @@
   <div class="wrap">
     <header>
       <p class="kicker">Calming Aura Studios</p>
+      <img
+        class="logo"
+        src="app-icon-legal.png"
+        width="72"
+        height="72"
+        alt="Retirement Planner: Decuma app icon"
+      />
+      <p class="app-name">Retirement Planner: Decuma</p>
       <h1>Features and what people want from them</h1>
       <p class="lede">Each row is one launch feature. The last column is the reason a person wants it. Pro rows are what they pay for.</p>
       <div class="legend">
